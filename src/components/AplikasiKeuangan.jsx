@@ -22,8 +22,10 @@ export default function AplikasiKeuangan() {
 
   return (
     <div className="wadah">
-      <h1 className="judul">My Money Tracker - Lite</h1>
-      <p className="subjudul">Catatan keuangan pribadi, tersimpan otomatis di browser.</p>
+      <h1 className="judul">My Money Tracker - pengetesan merge konflik</h1>
+      <p className="subjudul">
+        Catatan keuangan pribadi, tersimpan otomatis di browser.
+      </p>
 
       <RingkasanSaldo daftarTransaksi={daftarTransaksi} />
 
