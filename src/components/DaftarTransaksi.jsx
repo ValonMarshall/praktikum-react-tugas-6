@@ -1,6 +1,6 @@
 "use client";
 // src/components/DaftarTransaksi.jsx
-// Daftar transaksi + filter jenis + hapus (Iterasi 2).
+// Daftar transaksi + filter jenis (Iterasi 2) + pencarian keterangan (Iterasi 4).
 import { useState } from "react";
 import { rupiah } from "@/lib/format";
 
@@ -12,10 +12,16 @@ const OPSI_FILTER = [
 
 export default function DaftarTransaksi({ daftarTransaksi, onHapus, dimuat }) {
   const [filter, setFilter] = useState("semua");
+  const [kataKunci, setKataKunci] = useState("");
 
-  const hasil = daftarTransaksi.filter(
-    (t) => filter === "semua" || t.jenis === filter,
-  );
+  const kunci = kataKunci.trim().toLowerCase();
+
+  // Penyaringan berlapis: jenis dulu, lalu kata kunci (tidak membedakan huruf besar/kecil)
+  const hasil = daftarTransaksi.filter((t) => {
+    const cocokJenis = filter === "semua" || t.jenis === filter;
+    const cocokKata = kunci === "" || t.keterangan.toLowerCase().includes(kunci);
+    return cocokJenis && cocokKata;
+  });
 
   if (!dimuat) {
     return <p className="kosong">Memuat catatan...</p>;
@@ -23,6 +29,16 @@ export default function DaftarTransaksi({ daftarTransaksi, onHapus, dimuat }) {
 
   return (
     <div>
+      <input
+        className="input"
+        type="search"
+        placeholder="Cari keterangan transaksi..."
+        aria-label="Cari keterangan transaksi"
+        value={kataKunci}
+        onChange={(e) => setKataKunci(e.target.value)}
+        style={{ width: "100%", marginBottom: "10px" }}
+      />
+
       <div className="baris baris-antar">
         <div className="baris">
           {OPSI_FILTER.map((opsi) => (
@@ -45,7 +61,7 @@ export default function DaftarTransaksi({ daftarTransaksi, onHapus, dimuat }) {
         <p className="kosong">
           {daftarTransaksi.length === 0
             ? "Belum ada transaksi apapun, kawan"
-            : "Tidak ada transaksi pada kategori ini."}
+            : "Tidak ada transaksi yang cocok dengan pencarian atau filter."}
         </p>
       ) : (
         <ul className="daftar">
