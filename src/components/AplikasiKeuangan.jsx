@@ -4,6 +4,7 @@
 import Kartu from "./Kartu";
 import FormTransaksi from "./FormTransaksi";
 import DaftarTransaksi from "./DaftarTransaksi";
+import RingkasanSaldo from "./RingkasanSaldo";
 import { useTransaksi } from "@/lib/penyimpananTransaksi";
 
 export default function AplikasiKeuangan() {
@@ -23,6 +24,8 @@ export default function AplikasiKeuangan() {
     <div className="wadah">
       <h1 className="judul">My Money Tracker - Lite</h1>
       <p className="subjudul">Catatan keuangan pribadi, tersimpan otomatis di browser.</p>
+
+      <RingkasanSaldo daftarTransaksi={daftarTransaksi} />
 
       <Kartu judul="Tambah Transaksi">
         <FormTransaksi onTambah={tambahTransaksi} />
