@@ -26,6 +26,12 @@ otomatis di browser (localStorage), lalu diterbitkan ke Vercel.
 - Menghitung total pemasukan, total pengeluaran, dan saldo (pemasukan - pengeluaran) sebagai nilai turunan, bukan state.
 - Saldo berwarna hijau jika >= 0 dan merah jika negatif; semua angka diformat Rupiah.
 
+### Iterasi 4: Pencarian Transaksi pada `src/components/DaftarTransaksi.jsx` (Fitur via Pull Request)
+- Menambahkan kolom pencarian (`type="search"`) di atas tombol filter.
+- Pencarian mencocokkan `keterangan` (tidak membedakan huruf besar/kecil) dan bekerja bersamaan dengan filter jenis.
+- Menampilkan jumlah hasil ("X dari Y transaksi") dan pesan khusus jika tidak ada transaksi yang cocok.
+- Tidak mengubah kontrak struktur data pada bagian 3.
+
 ## 3. Kontrak Struktur Data (WAJIB DIPATUHI AI & PENGEMBANG)
 State array `daftarTransaksi` di `src/components/AplikasiKeuangan.jsx` menyimpan objek dengan kunci persis berikut:
 ```json
