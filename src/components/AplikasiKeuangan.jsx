@@ -1,16 +1,22 @@
 "use client";
-// src/components/AplikasiKeuangan.jsx (Versi Iterasi 1 - Fondasi Awal)
+// src/components/AplikasiKeuangan.jsx
 // Komponen induk: memegang state transaksi (disimpan di localStorage).
 import Kartu from "./Kartu";
 import FormTransaksi from "./FormTransaksi";
+import DaftarTransaksi from "./DaftarTransaksi";
 import { useTransaksi } from "@/lib/penyimpananTransaksi";
 
 export default function AplikasiKeuangan() {
-  const { daftarTransaksi, simpanTransaksi } = useTransaksi();
+  const { daftarTransaksi, simpanTransaksi, dimuat } = useTransaksi();
 
   // Menambah transaksi (immutable: spread)
   const tambahTransaksi = (transaksiBaru) => {
     simpanTransaksi([...daftarTransaksi, transaksiBaru]);
+  };
+
+  // Menghapus transaksi (immutable: filter)
+  const hapusTransaksi = (id) => {
+    simpanTransaksi(daftarTransaksi.filter((t) => t.id !== id));
   };
 
   return (
@@ -22,9 +28,13 @@ export default function AplikasiKeuangan() {
         <FormTransaksi onTambah={tambahTransaksi} />
       </Kartu>
 
-      <p style={{ color: "#ffffff" }}>
-        Total transaksi tersimpan di localStorage: {daftarTransaksi.length}
-      </p>
+      <Kartu judul="Daftar Transaksi">
+        <DaftarTransaksi
+          daftarTransaksi={daftarTransaksi}
+          onHapus={hapusTransaksi}
+          dimuat={dimuat}
+        />
+      </Kartu>
     </div>
   );
 }
